@@ -1,17 +1,20 @@
 <template>
-  <div class="node">
-    <h2 v-if="title" class="mb-2 text-3xl font-semibold">Node: {{ title }}</h2>
-    <div v-if="$slots.image || image" class="prose max-w-none">
+  <article class="node">
+    <h1 v-if="title" class="text-3xl font-bold tracking-tight mb-6">{{ title }}</h1>
+    <div v-if="image" class="node-image mb-6">
       <slot name="image">
         <component :is="useDrupalCe().renderCustomElements(image)" />
       </slot>
     </div>
-    <div v-if="$slots.body || body" class="prose dark:prose-invert max-w-none">
+    <div v-if="body" class="node-body">
       <slot name="body">
         <component :is="useDrupalCe().renderCustomElements(body)" />
       </slot>
     </div>
-  </div>
+    <div v-if="sections" class="node-sections mt-6">
+      <component :is="useDrupalCe().renderCustomElements(sections)" />
+    </div>
+  </article>
 </template>
 
 <script setup lang="ts">

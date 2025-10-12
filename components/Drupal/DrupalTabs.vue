@@ -1,23 +1,36 @@
 <template>
-  <div class="drupal-tabs my-2">
-    <ul v-if="tabs.primary" class="flex flex-wrap">
-      <li v-for="tab in tabs.primary" :key="tab.url">
-        <UiButton variant="link" size="sm" as-child>
-          <nuxt-link
-            :href="tab.url"
-            :class="{ 'is-active': tab.active }"
-          >
+  <div v-if="tabs.primary && tabs.primary.length > 0" class="drupal-tabs my-4">
+    <UiTabs :default-value="activeTab" class="w-full">
+      <UiTabsList>
+        <UiTabsTrigger
+          v-for="tab in tabs.primary"
+          :key="tab.url"
+          :value="tab.url"
+          as-child
+        >
+          <nuxt-link :to="tab.url">
             {{ tab.label }}
-            <span v-if="tab.active" class="sr-only"> (active tab) </span>
           </nuxt-link>
-        </UiButton>
-      </li>
-    </ul>
+        </UiTabsTrigger>
+      </UiTabsList>
+    </UiTabs>
   </div>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  tabs: object;
+const props = defineProps<{
+  tabs: {
+    primary?: Array<{
+      label: string
+      url: string
+      active?: boolean
+    }>
+  }
 }>()
+
+// Find the active tab URL
+const activeTab = computed(() => {
+  const active = props.tabs.primary?.find(tab => tab.active)
+  return active?.url || props.tabs.primary?.[0]?.url || ''
+})
 </script>
