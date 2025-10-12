@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     'shadcn-nuxt',
     '@nuxt/icon',
     '@nuxtjs/color-mode',
+    'nuxt-component-preview',
   ],
 
   drupalCe: {
@@ -22,13 +23,36 @@ export default defineNuxtConfig({
     classSuffix: '',
   },
 
+  // Disable appManifest in development only
+  $development: {
+    experimental: {
+      appManifest: false
+    }
+  },
   nitro: {
     compressPublicAssets: true,
+    routeRules: {
+      '/nuxt-component-preview/*.js': {
+        cors: true,
+        headers: {
+          'Access-Control-Allow-Origin': 'http://xb-dev.ddev.site',
+        },
+      },
+      '/_nuxt/**': {
+        cors: true,
+        headers: {
+          'Access-Control-Allow-Origin': 'http://xb-dev.ddev.site',
+        },
+      },
+    },
   },
 
   vite: {
     server: {
-      allowedHosts: ['.gitpod.io']
+      allowedHosts: ['.gitpod.io'],
+      cors: {
+        origin: ['http://xb-dev.ddev.site'],
+      },
     }
   },
 
