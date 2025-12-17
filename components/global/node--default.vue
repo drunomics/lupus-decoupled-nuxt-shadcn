@@ -1,35 +1,30 @@
 <template>
   <article class="node">
     <h1 v-if="title" class="text-3xl font-bold tracking-tight mb-6">{{ title }}</h1>
-    <div v-if="image" class="node-image mb-6">
-      <slot name="image">
-        <component :is="useDrupalCe().renderCustomElements(image)" />
-      </slot>
+    <div v-if="$slots.image" class="node-image mb-6">
+      <slot name="image" />
     </div>
-    <div v-if="body" class="node-body">
-      <slot name="body">
-        <component :is="useDrupalCe().renderCustomElements(body)" />
-      </slot>
+    <div v-if="$slots.body" class="node-body">
+      <slot name="body" />
     </div>
-    <div v-if="sections" class="node-sections mt-6">
-      <component :is="useDrupalCe().renderCustomElements(sections)" />
+    <div v-if="$slots.sections" class="node-sections mt-6">
+      <slot name="sections" />
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-defineSlots<{
-  body(): any
-  image(): any
+defineProps<{
+  title?: string
+  type?: string
+  created?: number | string
 }>()
 
-defineProps<{
-  title?: string;
-  type?: string;
-  created?: number | string;
-  // Layout-builder support.
-  sections?: CustomElementContent;
-  image?: CustomElementContent;
-  body?: CustomElementContent;
+defineSlots<{
+  image?(): any
+  body?(): any
+  // The sections slot is for Layout Builder support.
+  // When a node uses Layout Builder, the sections are rendered here.
+  sections?(): any
 }>()
 </script>

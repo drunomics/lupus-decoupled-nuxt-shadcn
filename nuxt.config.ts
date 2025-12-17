@@ -10,7 +10,8 @@ export default defineNuxtConfig({
   ],
 
   drupalCe: {
-    drupalBaseUrl: 'http://xb-dev.ddev.site',
+    drupalBaseUrl: process.env.NUXT_PUBLIC_DRUPAL_CE_DRUPAL_BASE_URL || 'https://lupus-decoupled.ddev.site',
+    exposeAPIRouteRules: true,
   },
 
   shadcn: {
