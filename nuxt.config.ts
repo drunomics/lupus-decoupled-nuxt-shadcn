@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   ],
 
   drupalCe: {
-    drupalBaseUrl: process.env.NUXT_PUBLIC_DRUPAL_CE_DRUPAL_BASE_URL || 'https://lupus-decoupled.ddev.site',
+    drupalBaseUrl: process.env.NUXT_PUBLIC_DRUPAL_CE_DRUPAL_BASE_URL || 'http://lupus-decoupled.ddev.site',
     exposeAPIRouteRules: true,
   },
 
@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 
   vite: {
     server: {
-      allowedHosts: ['.gitpod.io']
+      allowedHosts: ['.ddev.site', '.localdev.space']
     }
   },
 
